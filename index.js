@@ -107,13 +107,15 @@ app.use(express.urlencoded({ extended: true }));
 const mongoose = require('mongoose');
 const {
     insertOne,
+    insertMany,
     findAll,
     countDocuments,
     findFemalesOver30,
     deleteManyPersons,
     updateManyPersons
-} = require('./week4Lab');
-const MONGO_URI = 'mongodb+srv://yourusername:yourpassword@cluster0.tqdie1c.mongodb.net/Employee';
+} = require('./Week4lab');
+
+const MONGO_URI = 'mongodb+srv://lamarohan75:YOUR_PASSWORD@employee.gqvcca9.mongodb.net/Employee';
 
 mongoose.connect(MONGO_URI)
     .then(() => console.log('Connected to MongoDB'))
@@ -164,7 +166,11 @@ app.get('/persons', async (req, res) => {
    
 });
 
-
+app.get('/insertMany', async (req, res) => { await insertMany(req.body); res.json({ message: 'Persons inserted successfully' }); });
+app.get('/femaleover30', async (req, res) => { await findFemalesOver30(); res.json({ message: 'Females over 30 found' }); });
+app.get('/countDocuments', async (req, res) => { await countDocuments(); res.json({ message: 'Document count obtained' }); });
+app.get('/updateMany', async (req, res) => { await updateManyPersons(req.body); res.json({ message: 'Persons updated successfully' }); });
+app.get('/deleteMany', async (req, res) => { await deleteManyPersons(req.body); res.json({ message: 'Persons deleted successfully' }); });
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
